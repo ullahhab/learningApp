@@ -26,24 +26,20 @@ export default async function handler(req, res) {
                             Your responses are strictly for learning, curiosity, and understanding.
                             prompt: \n${prompt}`
             //console.log("prompt", JSON.stringify(content));
-            console.log("prompt", JSON.stringify(req.body));
             const response = await genai.models.generateContent({
                 model: "gemini-2.5-flash",
                 contents: JSON.stringify(content),
             });
-            console.log("resp", response.text);
             res.status(200).json({ body: response.text });
         } catch (error) {
             console.log("error", error);
             res.status(500).json({ message: error.message });
         }
     } else if (req.method === "GET") {
-        console.debug("API key:", JSON.stringify(apiKey));
         const response = await genai.models.generateContent({
             model: "gemini-2.5-flash",
             contents: "Define AI in 2 lines and fast response",
         });
-        console.log("AI Resp", response.text);
         res.status(200).json({ message: "Successful response" });
     } else {
         res.status(405).json({ error: "Method not allowed" });
