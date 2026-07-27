@@ -99,12 +99,17 @@ function App() {
     utterance.lang = "en-US";
     utterance.rate = rate;
     utterance.pitch = pitch;
+    utterance.onstart = () => {
+      setSpeaking(true);
+    }
+    utterance.onend = () => {
+      setSpeaking(false);
+    }
 
     const voice = voices.find((v) => v.name === selectedVoice);
     if (voice) utterance.voice = voice;
 
     synth.speak(utterance);
-    setSpeaking(true);
   };
 
   const stopSpeak = () => {
@@ -169,7 +174,10 @@ function App() {
         {!speaking? (
           <button onClick={speakText}>🔊 Speak Text</button>
         ) : (
-          <button onClick={stopSpeak}>🛑 Stop Speak</button>
+          <div>
+            <button onClick={stopSpeak}>🛑 Stop Speak</button>
+            <button onClick={stopSpeak}>🛑 Pause Speak</button>
+          </div>
         )}
       </div>
 

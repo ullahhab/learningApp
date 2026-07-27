@@ -3,7 +3,8 @@ export async function sendRequest(method, body, url){
         let payload = {
             method: method,
             headers: {
-                "Content-Type": 'application/json'
+                "Content-Type": 'application/json',
+                "x-vercel-protection-bypass": "KStFq4UzlK1loO1DQ4UVKW80oeJDfY85"
                 //Since this is free not authnetication will be needed but I will hide my details with post your url kind of a situation!
             }
         }
